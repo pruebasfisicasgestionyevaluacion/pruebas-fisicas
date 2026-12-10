@@ -1,0 +1,334 @@
+{
+  "entidades": [
+    {
+      "id": "emwyrikm8wii",
+      "nombre": "Alumno",
+      "atributos": [
+        "ID alumno",
+        "Nombre",
+        "Apellidos",
+        "DNI",
+        "Sexo",
+        "Fecha nacimiento",
+        "Curso",
+        "Grupo"
+      ],
+      "clave": [
+        "ID alumno"
+      ],
+      "foranea": [],
+      "x": 426,
+      "y": 188
+    },
+    {
+      "id": "emwyrjdaqqwu",
+      "nombre": "Intento",
+      "atributos": [
+        "ID intento",
+        "ID alumno",
+        "ID test",
+        "Fecha realizacion",
+        "Nº intento",
+        "Peso registrado",
+        "Altura registrada",
+        "Estado del intento (completado, interrumpido por lesión, interrumpido por otros motivos)"
+      ],
+      "clave": [
+        "ID intento"
+      ],
+      "foranea": [
+        "ID alumno",
+        "ID test"
+      ],
+      "x": 739,
+      "y": 481,
+      "ab": {
+        "dx": -37,
+        "dy": 11
+      }
+    },
+    {
+      "id": "emwyrkgt61ut",
+      "nombre": "Lesión",
+      "atributos": [
+        "ID lesión",
+        "ID alumno",
+        "Nombre de la lesión",
+        "Tipo de lesión",
+        "Grado (1,2,3)",
+        "Fecha inicio",
+        "Fecha alta",
+        "Descripción",
+        "Estado (Activa/ en recuperación/ pendiente de alta/recuperada)"
+      ],
+      "clave": [
+        "ID lesión"
+      ],
+      "foranea": [
+        "ID alumno"
+      ],
+      "x": 94,
+      "y": 608
+    },
+    {
+      "id": "emwyrnmrhbjt",
+      "nombre": "Resultado",
+      "atributos": [
+        "ID resultado",
+        "ID intento",
+        "ID baremo",
+        "Marca obtenida",
+        "Nota obtenida",
+        "Observaciones"
+      ],
+      "clave": [
+        "ID resultado"
+      ],
+      "foranea": [
+        "ID baremo",
+        "ID intento"
+      ],
+      "x": 1192,
+      "y": 305
+    },
+    {
+      "id": "emwyruxiq04b",
+      "nombre": "Test",
+      "atributos": [
+        "ID test",
+        "Nombre test",
+        "Unidad de medida",
+        "Descripción"
+      ],
+      "clave": [
+        "ID test"
+      ],
+      "foranea": [],
+      "x": 1317,
+      "y": 793
+    },
+    {
+      "id": "emwyryeqfg0i",
+      "nombre": "Baremo",
+      "atributos": [
+        "ID baremo",
+        "ID test",
+        "Nombre del baremo",
+        "Sexo de referencia",
+        "Edad mínima",
+        "Edad máxima",
+        "Altura mínima",
+        "Altura máxima",
+        "Peso mínimo",
+        "Peso máximo",
+        "Versión del baremo",
+        "Fecha de creación"
+      ],
+      "clave": [
+        "ID baremo"
+      ],
+      "foranea": [
+        "ID test"
+      ],
+      "x": 1599,
+      "y": 130
+    },
+    {
+      "id": "emwys346ozud",
+      "nombre": "Tramo base",
+      "atributos": [
+        "ID tramo",
+        "ID baremo",
+        "Marca mínima",
+        "Nota"
+      ],
+      "clave": [
+        "ID tramo"
+      ],
+      "foranea": [
+        "ID baremo"
+      ],
+      "x": 959,
+      "y": 96
+    }
+  ],
+  "correspondencias": [
+    {
+      "id": "rmwyrlmbvp2h",
+      "nombre": "tiene",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 94,
+      "y": 290,
+      "conexiones": [
+        {
+          "entidad": "emwyrikm8wii",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "emwyrkgt61ut",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "rmwyrmf1do7u",
+      "nombre": "realiza",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 680,
+      "y": 267,
+      "conexiones": [
+        {
+          "entidad": "emwyrikm8wii",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "emwyrjdaqqwu",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "rmwyrnri6b8g",
+      "nombre": "se asocia a",
+      "atributos": [
+        "ID intento",
+        "ID lesión"
+      ],
+      "clave": [
+        "ID intento",
+        "ID lesión"
+      ],
+      "foranea": [
+        "ID intento",
+        "ID lesión"
+      ],
+      "x": 424,
+      "y": 608,
+      "conexiones": [
+        {
+          "entidad": "emwyrkgt61ut",
+          "cardinalidad": "N",
+          "obligatoria": false
+        },
+        {
+          "entidad": "emwyrjdaqqwu",
+          "cardinalidad": "M",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "rmwyrt9povji",
+      "nombre": "tiene",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1001,
+      "y": 456,
+      "conexiones": [
+        {
+          "entidad": "emwyrnmrhbjt",
+          "cardinalidad": "1",
+          "obligatoria": true
+        },
+        {
+          "entidad": "emwyrjdaqqwu",
+          "cardinalidad": "1",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "rmwyrvy8ej52",
+      "nombre": "tiene",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 953,
+      "y": 874,
+      "conexiones": [
+        {
+          "entidad": "emwyruxiq04b",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "emwyrjdaqqwu",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "rmwyryy30sgl",
+      "nombre": "tiene",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1740,
+      "y": 612,
+      "conexiones": [
+        {
+          "entidad": "emwyryeqfg0i",
+          "cardinalidad": "N",
+          "obligatoria": true
+        },
+        {
+          "entidad": "emwyruxiq04b",
+          "cardinalidad": "1",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "rmwys0sn8laq",
+      "nombre": "utiliza",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1363,
+      "y": 240,
+      "conexiones": [
+        {
+          "entidad": "emwyrnmrhbjt",
+          "cardinalidad": "N",
+          "obligatoria": true
+        },
+        {
+          "entidad": "emwyryeqfg0i",
+          "cardinalidad": "1",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "rmwys1mnhoec",
+      "nombre": "utiliza",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1293,
+      "y": 97,
+      "conexiones": [
+        {
+          "entidad": "emwys346ozud",
+          "cardinalidad": "N",
+          "obligatoria": true
+        },
+        {
+          "entidad": "emwyryeqfg0i",
+          "cardinalidad": "1",
+          "obligatoria": false
+        }
+      ]
+    }
+  ]
+}
