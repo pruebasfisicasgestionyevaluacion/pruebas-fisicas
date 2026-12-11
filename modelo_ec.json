@@ -98,7 +98,8 @@
         "ID test",
         "Nombre test",
         "Unidad de medida",
-        "Descripción"
+        "Descripción",
+        "Vídeo explicativo"
       ],
       "clave": [
         "ID test"
