@@ -19,7 +19,7 @@ Fecha: 10 de diciembre de 2026. Proyecto Supabase de desarrollo «Pruebas Físic
 | Modelo EC (`modelo_ec.json`) | Tabla | Columnas → propiedad JS actual |
 |---|---|---|
 | Alumno | `alumno` | id_alumno→id, nombre, apellidos, dni, sexo, fecha_nacimiento→nac, curso, grupo |
-| Test | `test` | id_test→id, nombre, unidad_medida→unidad, descripcion→desc |
+| Test | `test` | id_test→id, nombre, unidad_medida→unidad, descripcion→desc, video_url→video (opcional) |
 | Intento | `intento` | id_intento→id, id_alumno→alumno, id_test→test, fecha_realizacion→fecha, num_intento→num, peso_registrado→peso, altura_registrada→altura, estado, observaciones→obs (*) |
 | Lesión | `lesion` | id_lesion→id, id_alumno→alumno, nombre, tipo, grado, fecha_inicio→ini, fecha_alta→alta, descripcion→desc, estado |
 | Baremo | `baremo` | id_baremo→id, id_test→test, nombre, sexo_referencia→sexo, edad_minima/maxima→emin/emax, altura_minima/maxima→hmin/hmax, peso_minimo/maximo→pmin/pmax, version→ver, fecha_creacion→creado |
@@ -27,7 +27,7 @@ Fecha: 10 de diciembre de 2026. Proyecto Supabase de desarrollo «Pruebas Físic
 | Resultado | `resultado` | id_resultado→id, id_intento→intento (única), id_baremo→baremo, marca_obtenida→marca, nota_obtenida→nota, observaciones→obs |
 | Se asocia a (N:M) | `se_asocia_a` | PK (id_intento, id_lesion) |
 
-(*) `observaciones` en `intento` es una **extensión documentada**: la app ya la usa, pero no figura en el JSON. El JSON original no se ha modificado.
+(*) `observaciones` en `intento` es una **extensión documentada**: la app ya la usa, pero no figura en el JSON. El JSON original solo se ha modificado después para añadir el atributo opcional «Vídeo explicativo» de Test (ver la última sección).
 
 Tablas auxiliares, fuera de las 7 entidades del modelo EC:
 - `usuario`: ficha con nombre, correo, rol y alumno vinculado, enlazada con Supabase Auth.
@@ -215,3 +215,17 @@ Descarga `index.html` de la rama `claude/serene-davinci-srokpb` (botón «Downlo
    - borrar el intento de prueba como técnico (primero su resultado);
    - o restablecer como admin escribiendo RESTABLECER (conserva cuentas y auditoría).
 8. Cerrar sesión vuelve a la pantalla de inicio.
+
+## Vídeo explicativo de cada test (migración `20261211000007`)
+- **Modelo E-C:** la entidad Test incorpora el atributo opcional «Vídeo explicativo», añadido en `modelo_ec.json` con autorización.
+- **Base de datos:** nueva columna `test.video_url text` que admite nulos. La restricción `test_video_url_https` exige un enlace `https://` sin espacios de hasta 500 caracteres.
+- **Almacenamiento:** se guarda solo el enlace (YouTube, Google Drive…). No se suben archivos ni se usa Supabase Storage.
+- **Permisos:** no cambian.
+  - Todos los usuarios con ficha ven el vídeo (`test_sel`).
+  - Solo el administrador y el técnico deportivo pueden añadirlo, cambiarlo o quitarlo (`test_ins` / `test_upd`).
+  - La auditoría registra los cambios, porque guarda la fila completa.
+- **Datos de ejemplo:** los tests de ejemplo no tienen vídeo; no se inventan enlaces.
+- **App:**
+  - columna «Vídeo» en la pestaña Tests, con el botón «Ver vídeo» que abre una pestaña nueva (`rel="noopener noreferrer"`), o «Sin vídeo»;
+  - campo opcional en el formulario del test, con la misma validación que la base de datos;
+  - botón en la página del test dentro de Baremos.
